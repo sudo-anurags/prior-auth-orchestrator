@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Payer Portal</title>
+    <style>
+        body { font-family: sans-serif; padding: 2rem; }
+        .container { max-width: 600px; margin: auto; padding: 2rem; border: 1px solid #ccc; border-radius: 8px; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; }
+        input[type="text"], input[type="file"] { width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; }
+        button { padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- JS will render the dynamic form -->
+    </div>
+    
+    <script>
+        function generateRandomString(length) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function renderForm() {
+            const state = new URLSearchParams(window.location.search).get('state') || 'login';
+            const app = document.getElementById('app');
+            
+            // Randomize IDs and Classes to simulate brittle legacy portals
+            const btnId = 'btn-' + generateRandomString(8);
+            const btnClass = 'submit-action-' + generateRandomString(6);
+            
+            if (state === 'login') {
+                app.innerHTML = `
+                    <h2>Provider Login</h2>
+                    <form onsubmit="event.preventDefault(); window.location.search='?state=upload';">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="user" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="pass" required>
+                        </div>
+                        <button type="submit" id="${btnId}" class="${btnClass}">Login to Portal</button>
+                    </form>
+                `;
+            } else if (state === 'upload') {
+                app.innerHTML = `
+                    <h2>Prior Authorization Submission</h2>
+                    <form onsubmit="event.preventDefault(); window.location.search='?state=success';">
+                        <div class="form-group">
+                            <label>Patient ID</label>
+                            <input type="text" id="patient_id" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Clinical Documentation (PDF/Image)</label>
+                            <input type="file" id="clinical_doc" required>
+                        </div>
+                        <button type="submit" id="${btnId}" class="${btnClass}">Submit Authorization Request</button>
+                    </form>
+                `;
+            } else if (state === 'success') {
+                app.innerHTML = `
+                    <h2>Submission Successful</h2>
+                    <p>Reference Number: REF-${Math.floor(Math.random()*(999999-100000)+100000)}</p>
+                    <button onclick="window.location.search='?state=login'">Start Over</button>
+                `;
+            }
+        }
+        
+        renderForm();
+    </script>
+</body>
+</html>

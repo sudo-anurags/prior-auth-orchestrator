@@ -1,0 +1,35 @@
+# Environments
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.pytest_cache/
+coverage.xml
+htmlcov/
+.coverage
+.tox/
+
+# Go
+gateway/gateway
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor/
+
+# Node (Playwright)
+node_modules/
+
+# OS
+.DS_Store
+
+# Temporary outputs
+output.txt
+*.log
